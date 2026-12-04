@@ -1,0 +1,92 @@
+---
+openapi: 3.0.1
+info:
+  title: Marketplace API
+  version: v1
+paths:
+  "/api/v1/api_sessions":
+    post:
+      summary: Developer login
+      tags:
+      - Authentication
+      security: []
+      parameters: []
+      responses:
+        '201':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  token_type:
+                    type: string
+                  expires_at:
+                    type: string
+                    format: date-time
+                  developer:
+                    type: object
+                  session:
+                    type: object
+                required:
+                - token
+                - token_type
+                - expires_at
+                - developer
+                - session
+        '401':
+          description: Invalid credentials
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                api_developer:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                      example: marketplace_frontend
+                    password:
+                      type: string
+                      format: password
+                  required:
+                  - name
+                  - password
+              required:
+              - api_developer
+        required: true
+  "/api/v1/api_developers":
+    get:
+      summary: Current developer account
+      tags:
+      - API Developers
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: Successful
+        '401':
+          description: Unauthorized
+  "/api/v1/api_sessions/logout":
+    delete:
+      summary: Logout
+      tags:
+      - Authentication
+      security:
+      - bearer_auth: []
+      responses:
+        '200':
+          description: Logged out
+servers:
+- url: "/"
+  description: Current API Server
+components:
+  securitySchemes:
+    bearer_auth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
