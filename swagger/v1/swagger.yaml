@@ -14,28 +14,6 @@ paths:
       responses:
         '201':
           description: Login successful
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  token:
-                    type: string
-                  token_type:
-                    type: string
-                  expires_at:
-                    type: string
-                    format: date-time
-                  developer:
-                    type: object
-                  session:
-                    type: object
-                required:
-                - token
-                - token_type
-                - expires_at
-                - developer
-                - session
         '401':
           description: Invalid credentials
       requestBody:
@@ -59,16 +37,21 @@ paths:
               required:
               - api_developer
         required: true
-  "/api/v1/api_developers":
     get:
-      summary: Current developer account
+      summary: List active developer sessions
       tags:
-      - API Developers
+      - Authentication
       security:
       - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
       responses:
         '200':
-          description: Successful
+          description: Sessions retrieved
         '401':
           description: Unauthorized
   "/api/v1/api_sessions/logout":
@@ -78,9 +61,106 @@ paths:
       - Authentication
       security:
       - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
       responses:
         '200':
           description: Logged out
+        '401':
+          description: Unauthorized
+  "/api/v1/api_sessions/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Inspect a developer session
+      tags:
+      - Authentication
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Session found
+        '404':
+          description: Session not found
+        '401':
+          description: Unauthorized
+    delete:
+      summary: Revoke a developer session by ID
+      tags:
+      - Authentication
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Session revoked
+        '404':
+          description: Session not found
+        '401':
+          description: Unauthorized
+  "/api/v1/api_developers":
+    get:
+      summary: Current developer account
+      tags:
+      - API Developers
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Successful
+        '401':
+          description: Unauthorized
+  "/api/v1/api_developers/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Find API developer by ID
+      tags:
+      - API Developers
+      security:
+      - bearer_auth: []
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Developer found
+        '404':
+          description: Developer not found
+        '401':
+          description: Unauthorized
 servers:
 - url: "/"
   description: Current API Server
