@@ -19,7 +19,7 @@ RSpec.describe "Protected API Developers", type: :request do
   path "/api/v1/api_developers" do
     get "Current developer account" do
       tags "API Developers"
-      security [bearer_auth: []]
+      security [ bearer_auth: [] ]
       produces "application/json"
       parameter name: :Authorization, in: :header, type: :string, required: true
 
@@ -43,7 +43,7 @@ RSpec.describe "Protected API Developers", type: :request do
 
     get "Find API developer by ID" do
       tags "API Developers"
-      security [bearer_auth: []]
+      security [ bearer_auth: [] ]
       produces "application/json"
       parameter name: :Authorization, in: :header, type: :string, required: true
 

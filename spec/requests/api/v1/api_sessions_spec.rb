@@ -65,7 +65,7 @@ RSpec.describe "API Sessions", type: :request do
 
     get "List active developer sessions" do
       tags "Authentication"
-      security [bearer_auth: []]
+      security [ bearer_auth: [] ]
       produces "application/json"
       parameter name: :Authorization, in: :header, type: :string, required: true
 
@@ -87,7 +87,7 @@ RSpec.describe "API Sessions", type: :request do
   path "/api/v1/api_sessions/logout" do
     delete "Logout" do
       tags "Authentication"
-      security [bearer_auth: []]
+      security [ bearer_auth: [] ]
       produces "application/json"
       parameter name: :Authorization, in: :header, type: :string, required: true
 
@@ -109,7 +109,7 @@ RSpec.describe "API Sessions", type: :request do
 
     get "Inspect a developer session" do
       tags "Authentication"
-      security [bearer_auth: []]
+      security [ bearer_auth: [] ]
       produces "application/json"
       parameter name: :Authorization, in: :header, type: :string, required: true
 
@@ -136,7 +136,7 @@ RSpec.describe "API Sessions", type: :request do
 
     delete "Revoke a developer session by ID" do
       tags "Authentication"
-      security [bearer_auth: []]
+      security [ bearer_auth: [] ]
       produces "application/json"
       parameter name: :Authorization, in: :header, type: :string, required: true
 

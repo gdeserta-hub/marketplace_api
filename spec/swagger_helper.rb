@@ -7,7 +7,7 @@ RSpec.configure do |config|
       openapi: "3.0.1",
       info: { title: "Marketplace API", version: "v1" },
       paths: {},
-      servers: [{ url: "/", description: "Current API Server" }],
+      servers: [ { url: "/", description: "Current API Server" } ],
       components: {
         securitySchemes: {
           bearer_auth: {
