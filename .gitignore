@@ -33,3 +33,5 @@
 
 /bin/start_api.sh
 /bin/test_endpoints.sh
+/bin/start_api.sh
+/bin/test_endpoints.sh
