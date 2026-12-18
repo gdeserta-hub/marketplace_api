@@ -50,7 +50,7 @@ group :development, :test do
 end
 
 gem "bcrypt", "~> 3.1"
-gem "jwt", "~> 3.2"
+gem "jwt", "~> 3.4"
 gem "rswag", "~> 2.17.0"
 
 group :development, :test do
